@@ -1,0 +1,6 @@
+{
+  "name": "CYBERTRACE",
+  "description": "Agentic AI-Powered Cyber Patrolling and Digital Intelligence System for law enforcement investigations, indicator extraction, infrastructure analysis, and Section 79 notice drafting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

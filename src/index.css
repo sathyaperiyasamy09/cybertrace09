@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ct-bg: #F5F7FA;
+  --color-ct-surface: #FFFFFF;
+  --color-ct-navy: #183153;
+  --color-ct-navy-hover: #122640;
+  --color-ct-slate: #52677F;
+  --color-ct-steel: #356A9A;
+  --color-ct-steel-soft: #EBF2F8;
+  --color-ct-border: #DCE3EA;
+  --color-ct-border-strong: #C5D0DC;
+  --color-ct-text: #263445;
+  --color-ct-muted: #697586;
+
+  --color-ct-success: #1F6E4A;
+  --color-ct-success-bg: #EBF5EF;
+  --color-ct-warning: #8F5A0B;
+  --color-ct-warning-bg: #FDF5E6;
+  --color-ct-danger: #9B2C2C;
+  --color-ct-danger-bg: #FBECEC;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5F7FA;
+    color: #263445;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #356A9A;
+  }
+}
+
+@layer components {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ct-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE3EA;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(24, 49, 83, 0.04);
+  }
+
+  .ct-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #183153;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    border: 1px solid #183153;
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .ct-btn-primary:hover:not(:disabled) {
+    background-color: #122640;
+  }
+  .ct-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ct-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #FFFFFF;
+    color: #263445;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    border: 1px solid #DCE3EA;
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .ct-btn-secondary:hover:not(:disabled) {
+    background-color: #F5F7FA;
+    border-color: #C5D0DC;
+  }
+  .ct-btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ct-input {
+    width: 100%;
+    background-color: #FFFFFF;
+    color: #263445;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #DCE3EA;
+    border-radius: 0.375rem;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .ct-input:focus {
+    outline: none;
+    border-color: #356A9A;
+    box-shadow: 0 0 0 2px rgba(53, 106, 154, 0.14);
+  }
+  .ct-input::placeholder {
+    color: #8A96A6;
+  }
+
+  .ct-th {
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #52677F;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #DCE3EA;
+    background-color: #F9FAFC;
+    white-space: nowrap;
+  }
+
+  .ct-td {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #263445;
+    border-bottom: 1px solid #EEF2F6;
+    vertical-align: middle;
+  }
+}
+
+/* Custom subtle scrollbars for data tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F7FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5D0DC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9AA9BA;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
